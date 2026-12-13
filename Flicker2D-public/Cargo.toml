@@ -1,0 +1,15 @@
+[package]
+name = "flicker2d"
+version = "0.1.0"
+edition = "2021"
+repository = "https://github.com/MaxBoi152/flicker2d"
+license = "MIT"
+description = "Tiny fixed-step Rust arcade engine and CLI"
+
+[dependencies]
+miniquad = "=0.4.8"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

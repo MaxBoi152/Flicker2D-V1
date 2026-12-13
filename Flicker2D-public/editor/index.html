@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flicker2D Studio</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <strong class="brand"
+        ><svg width="29" height="29" viewBox="0 0 30 30" fill="none">
+          <path fill="#9677ff" d="M4 2h24v6H11v5h12v6H11v8H4z" />
+          <path fill="#c2afff" d="M0 9h6v5H0zm16 14h5v5h-5z" /></svg
+        >Flicker<span>2D</span></strong
+      >
+      <div class="sep"></div>
+      <button id="project" title="Project menu"></button
+      ><button id="new" class="subtle" title="New project" data-i="plus">
+        New Project
+      </button>
+      <div id="modes">
+        <button id="scene" data-i="scene" class="active">Scene</button
+        ><button id="blocks" data-i="blocks">Blocks</button>
+      </div>
+      <span class="stretch"></span
+      ><button id="toolsMenu" class="subtle" title="Authoring tools" onclick="openTools()" data-i="sliders">
+        Tools
+      </button>
+      <button id="help" title="Quick guide" data-i="help"></button
+      ><button id="save" data-i="save">Save</button
+      ><button id="export" class="outline" data-i="export">Export</button
+      ><button id="play" data-i="play">Play</button>
+    </header>
+    <main>
+      <aside id="layers">
+        <div class="panelTitle">
+          Hierarchy<span class="stretch"></span
+          ><button
+            id="add"
+            class="purple"
+            title="Add object"
+            data-i="plus"
+          ></button>
+        </div>
+        <div id="sceneBar" class="sceneBar"></div>
+        <div class="search">
+          <i data-i="search"></i
+          ><input placeholder="Search objects" id="filter" />
+        </div>
+        <div id="tree"></div>
+      </aside>
+      <section id="workspace">
+        <div id="tools"></div>
+        <div id="stage">
+          <div id="frame">
+            <canvas width="960" height="540" tabindex="0"></canvas>
+          </div>
+        </div>
+        <div id="scripts" hidden></div>
+      </section>
+      <aside id="inspector">
+        <div class="panelTitle">
+          <i data-i="sliders"></i>Inspector<span class="stretch"></span
+          ><button title="Duplicate" data-i="copy" id="copy"></button
+          ><button title="Delete" data-i="trash" id="del"></button>
+        </div>
+        <div id="fields"></div>
+      </aside>
+      <section id="library">
+        <div class="panelTitle">
+          <i data-i="folder"></i>Assets<span class="sep"></span>
+          <div id="categories"></div>
+          <span class="stretch"></span
+          ><button id="newPixel" class="outline" onclick="openPixels()" title="Draw pixel art sprite" data-i="image">Pixel Art</button
+          ><button id="newSfx" class="outline" onclick="openSfx()" title="Generate retro sound effect" data-i="audio">Retro SFX</button
+          ><button id="import" class="accent" data-i="import">Import</button>
+        </div>
+        <div id="shelf"></div>
+      </section>
+    </main>
+    <footer>
+      <b></b><span id="state">Ready</span><span class="stretch"></span
+      ><span id="tip">Drag an asset onto the scene</span
+      ><span class="stretch"></span><i data-i="screen"></i>960 × 540<span
+        class="sep"
+      ></span
+      >Flicker2D Studio
+    </footer>
+    <dialog id="modal"></dialog>
+    <div id="toast"></div>
+    <input
+      id="files"
+      type="file"
+      multiple
+      hidden
+      accept=".png,.jpg,.jpeg,.webp,.bmp,.gif,.svg,.wav,.mp3,.ogg,.m4a,.flac,.woff,.woff2,.ttf,.otf,.txt,.json,.flicker"
+    /><input id="open" type="file" hidden accept=".flicker,.json" />
+    <script src="project.js"></script>
+    <script src="art.js"></script>
+    <script src="runtime.js"></script>
+    <script src="editor.js"></script>
+    <script src="pixels.js"></script>
+    <script src="scenes.js"></script>
+    <script src="tiles.js"></script>
+    <script src="motion.js"></script>
+    <script src="tools.js"></script>
+  </body>
+</html>
